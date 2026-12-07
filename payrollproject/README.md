@@ -10,12 +10,12 @@
 
     **Total Hours** | **Total Payroll** | **Average Rate** | **Total Expenses** | **Contractor Hours** | **Contractor Paid** | **Avg Hours/Job**
 
-## Skills Demonstrated
+## Technical Writing & Systems Documentation Capabilities
 
-- **ETL Pipeline**: Multi-sheet integration (Contractors + Expenses + Data Input)
-- **KPI Dashboards**: SUMIF/SUMPRODUCT for contractor rankings and totals
-- **Data Validation**: Dropdown lists eliminate entry errors
-- **Dynamic Reporting**: UNIQUE arrays, VLOOKUP automation, real-time updates
+- **Standard Operating Procedures (SOPs):** Authored step-by-step system configuration, schema setup, and data entry instructions for end-user onboarding.
+- **Compliance & Audit Documentation:** Structured grant-tracking, safety certification, and prevailing wage specifications to support regulatory oversight and audit readiness.
+- **Data Governance & Validation:** Documented input constraints, relational lookup logic, and error-prevention controls to maintain system data integrity.
+- **Formula & Architecture Reference:** Translated complex multi-sheet aggregation formulas (`SUMPRODUCT`, `UNIQUE`, `VLOOKUP`) into modular, copy-paste-ready technical specifications.
 
 ## Business Case
 
@@ -27,7 +27,7 @@
 ## Table of Contents  
 #### Project Overview
 - [Dashboard Preview](#dashboard-preview)
-- [Skills Demonstrated](#skills-demonstrated)
+- [Technical Writing & Systems Documentation Capabilities](#technical-writing--systems-documentation-capabilities)
 - [Business Case](#business-case)  
 
 #### System Setup and Instructions
@@ -39,7 +39,7 @@
 
 #### Business Intelligence & Analytics
 - [Expanded Payroll Framework for Restoration Projects](#expanded-payroll-framework-for-restoration-projects)
-- [BI Skills Demonstrated](#bi-skills-demonstrated)
+- [Technical Documentation & Systems Governance](#technical-documentation--systems-governance)
 
 ***
 
@@ -49,7 +49,7 @@
 ### Step 1: Create the Sheet  
 Right‑click sheet tab → **Rename → Contractors**  
 Merge and center `A1:D1`  
-`A1:` **Burrows Island Light Stand Payroll Summary** (bold, 12 pt)  
+`A1:` **Burrows Island Light Station Payroll Summary** (bold, 12 pt)  
 **View → Freeze Panes → Top Row**
 
 ### Step 2: Headers  
@@ -57,7 +57,7 @@ Merge and center `A1:D1`
 |------------------|------------|--------------|----------------|-------------|
 
 ### Step 3: Example Data  
-| Contractor Name | Specialty | Hourly Rate | Contact | Hours |
+| Contractor Name | Specialty | Hourly Rate | Contact Email | Total Hours |
 |------------------|------------|-------------|----------|--------|
 | Barnet Roofing | Roofer | $50.00 | contact@roof.com | 180 |
 | Coast Guard Cleanup | Cleanup Specialist | $60.00 | contracts@uscg.mil | 240 |
@@ -155,18 +155,16 @@ Source: `Restoration,Welding,Painting,Electrical,Carpentry,Masonry`
 ### Why These Matter for Restoration Projects
 These project enhancements would make the payroll tracker especially useful for **historic preservation and grant‑funded restoration projects**, such as lighthouse or heritage site work.
 
-**Standard payroll** (name, hours, rate, total) works for simple jobs. **Restoration projects** need robust documentation for:
-
 Standard payroll tables (contractor, hours, rate, total) fall short for restoration work, which demands **robust documentation** for grant oversight, audits, and preservation compliance. **Grant Funding Source** columns link labor to specific programs (state awards, Lighthouse Environmental Program) for accountability. **Materials & Expense Allocation** connects payroll to permits, ferry costs, and period materials for true cost visibility. **Volunteer Hours** separate in-kind contributions essential for grant documentation. **Compliance & Safety Fields** (prevailing wage, OSHA, permits) ensure state/federal requirements are met—transforming basic Excel into a **comprehensive financial/compliance tool** for heritage restoration complexity.
 
 **Result:** Basic Excel sheet → **Comprehensive financial/compliance tool** built for heritage restoration complexity.
 
-### BI Skills Demonstrated
+### Technical Documentation & Systems Governance
 
 **Skills beyond formulas:**
-- Multi-source data aggregation and analysis
-- Creating audit-ready dashboards and reports
-- Cost allocation and KPI tracking across categories
-- Data validation and stakeholder-ready visualizations
-
-**Perfect for:** Data Analysts, BI Analysts, Reporting Specialists, Analytics roles
+- Multi-source schema and formula documentation
+- Authoring audit-ready compliance and system guides
+- Granular cost allocation and KPI specification
+- Data validation rules and user onboarding SOPs
+- 
+**Perfect for:** Technical Writers, Documentation Specialists, Systems Analysts, Compliance Content roles
