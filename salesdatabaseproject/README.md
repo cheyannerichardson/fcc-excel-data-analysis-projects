@@ -1,27 +1,27 @@
-# 🐇 Tokkia Matcha House Sales Database
+# Tokkia Matcha House Operations & Procurement Database
 
-> **The Tokkia Matcha House Sales Database** is a beginner-friendly Excel project inspired by freeCodeCamp, designed to demonstrate how to build a fully integrated business management workbook. It organizes and connects key sales, cost, and procurement data for a real-world hospitality case study — the Tokkia Matcha House renovation and retail rollout. The project reflects practical challenges faced by small businesses, such as budget tracking, supplier coordination, and delivery delays. By bringing together financial, contractor, and procurement data into a single, dynamic dashboard, this system shows how structured spreadsheets can turn everyday business operations into clear, data-driven decisions.
+**The Tokkia Matcha House Operations & Procurement Database** is a multi-sheet relational workbook and system documentation suite expanding on the freeCodeCamp curriculum. Built around a hospitality renovation and retail rollout case study, it centralizes budget tracking, contractor labor agreements, and supply-chain procurement into an auditable Excel system. By linking cross-sheet dependencies with automated validation and visual KPI reporting, this architecture transforms fragmented operational records into real-time decision support.
 
-## 🧩 Project Overview
+## Project Overview
 
-The **Tokkia Matcha House Sales Database** is a structured Excel system designed to centralize cost tracking, contractor management, procurement, and performance reporting. It demonstrates practical spreadsheet automation concepts — from nested formulas and data validation to conditional formatting and chart-based dashboards.
+The **Tokkia Matcha House Operations & Procurement Database** is a structured Excel system engineered to unify cost governance, contractor lifecycle management, procurement tracking, and executive reporting. It demonstrates applied spreadsheet automation—integrating nested conditional logic, cross-sheet `INDEX-MATCH` lookups, strict data validation rules, and dynamic visual dashboards.
 
-### 🔍 Objectives
-- Integrate all business data into a single, linked workbook.  
-- Build clear financial visibility for budgeting and forecasting.  
-- Simplify supplier and contractor management through cross-sheet references.  
-- Create dynamic visuals and metrics that refresh automatically.  
+### Objectives
+- Consolidate multi-departmental operational data into a single, relational workbook.  
+- Establish real-time financial visibility for budget governance and variance tracking.  
+- Automate supplier and contractor dependency tracking through cross-sheet lookup formulas.  
+- Deliver self-updating executive metrics and visual status indicators for stakeholder reporting.
 
-## 📚 Table of Contents
+## Table of Contents
 
-1. [🧩 Project Overview](#-project-overview)
-2. [📘 Project Database Setup (Step-by-Step)](#-project-database-setup-step-by-step)
-   - [📄 Sheet 1: Cost & Budget Tracking](#-sheet-1-cost--budget-tracking)
-   - [👷 Sheet 2: Contractor & Labor Management](#-sheet-2-contractor--labor-management)
-   - [🚚 Sheet 3: Procurement & Deliveries](#-sheet-3-procurement--deliveries)
-   - [📊 Sheet 4: Dashboard](#-sheet-4-dashboard)
-3. [🏛️ Applying the System to Architecture](#-applying-the-system-to-architecture)
-4. [🧭 How to Use This Table for Your Own Projects](#-how-to-use-this-table-for-your-own-projects)
+1. [Project Overview](#project-overview)
+2. [Project Database Setup (Step-by-Step)](#project-database-setup-step-by-step)
+   - [Sheet 1: Cost & Budget Tracking](#sheet-1-cost--budget-tracking)
+   - [Sheet 2: Contractor & Labor Management](#sheet-2-contractor--labor-management)
+   - [Sheet 3: Procurement & Deliveries](#sheet-3-procurement--deliveries)
+   - [Sheet 4: Dashboard](#sheet-4-dashboard)
+3. [Applying the System to Architecture](#applying-the-system-to-architecture)
+4. [How to Use This Table for Your Own Projects](#how-to-use-this-table-for-your-own-projects)
 
 ##  Project Database Setup (Step-by-Step)
 
@@ -33,14 +33,12 @@ The **Tokkia Matcha House Sales Database** is a structured Excel system designed
 
 ---
 
-## 📄 SHEET 1: COST & BUDGET TRACKING
+## SHEET 1: COST & BUDGET TRACKING
 
 ### Step 1: Headers (Row 1)
 
 A: Category | B: Item Description | C: Supplier | D: Quantity | E: Unit Cost (£)
 F: Total Cost (£) | G: Budgeted Amount (£) | H: Variance (£) | I: Payment Status | J: Notes
-
-text
 
 ---
 
@@ -57,9 +55,7 @@ H2: =G2-F2
 I2: Paid
 J2: Final burrow layout approved Apr 5
 
-text
-
-👉 **Copy `F2` and `H2` formulas** down the table to auto-calculate totals and variances.
+**Copy `F2` and `H2` formulas** down the table to auto-calculate totals and variances.
 
 ---
 
@@ -69,18 +65,13 @@ Range: I2:I100
 Go to: Data → Data Validation → List
 Options: "Paid, Pending, Partial (50%), Overdue"
 
-text
-
 ---
 
 ### Step 4: Conditional Formatting
 
 - **For Variance (H):** Format cells where value `< 0` → Red fill  
 
- Here’s your requested section written in clean, professional Markdown for your GitHub README so that it matches the style used in your earlier sections and renders beautifully:
-
-text
-## 👷 SHEET 2: CONTRACTOR & LABOR MANAGEMENT
+## SHEET 2: CONTRACTOR & LABOR MANAGEMENT
 
 ### Step 1: Headers
 
@@ -88,12 +79,11 @@ A: Contractor | B: Role | C: Task | D: Start Date | E: End Date |
 F: Contract Value (£) | G: Amount Paid (£) | H: Remaining (£) |
 I: Status | J: Required Materials | K: Key Delivery Date | L: Delivery Status
 
-text
-
 ---
 
 ### Step 2: Core Formulas
 
+```excel
 H2: =F2-G2
 
 J2: =IF(A2="Lumina Studio","Pendant Lamps, Matcha Counter Lighting",
@@ -107,19 +97,16 @@ L2: =IF(J2="General Materials","",
 IFERROR(INDEX('Procurement and Deliveries'!G:G,
 MATCH(LEFT(TRIM(J2),FIND(",",TRIM(J2)&",")-1),
 'Procurement and Deliveries'!A:A,0)),"No Match"))
-
-text
+```
 
 ---
 
-## 🚚 SHEET 3: PROCUREMENT & DELIVERIES
+## SHEET 3: PROCUREMENT & DELIVERIES
 
 ### Step 1: Headers & Dropdowns
 
 A: Item | B: Supplier | C: Order Date | D: Expected Delivery |
 E: Received Date | F: Quantity | G: Status | H: Invoice #
-
-text
 
 **Create Status Dropdown:**
 `G2:G100 → Data → Data Validation → List: "Pending, Delivered, Delivered (Late), Cancelled"`
@@ -132,8 +119,6 @@ A23: Total Items Ordered B23: =COUNTA(A2:A22)
 A24: Pending Deliveries B24: =COUNTIF(G2:G22,"Pending")
 A25: Delivered (Late) B25: =COUNTIF(G2:G22,"Delivered (Late)")
 A26: % Delivered (on time) B26: =COUNTIF(G2:G22,"Delivered")/COUNTA(A2:A22)
-
-text
 
 ---
 
@@ -153,7 +138,7 @@ text
 
 ---
 
-## 📊 SHEET 4: DASHBOARD
+## SHEET 4: DASHBOARD
 
 ### Step 1: Key Metrics (A1:B8)
 
@@ -165,8 +150,6 @@ A6: % Budget Spent B6: =B4/B3
 A7: Over/Under Budget B7: =SUM('Cost and Budget Tracking'!H:H)
 A8: Items Paid B8: =COUNTIF('Cost and Budget Tracking'!I:I,"Paid")
 
-text
-
 ---
 
 ### Step 2: Top 5 Expenses
@@ -174,8 +157,6 @@ text
 A11: TOP 5 EXPENSE CATEGORIES (merge A11:C11)
 A12: Design B12: =SUMIF('Cost and Budget Tracking'!A:A,A12,'Cost and Budget Tracking'!F:F)
 C12: =B12/$B$3 (copy down, format as %)
-
-text
 
 ---
 
@@ -208,7 +189,7 @@ A23: Delivered Late B23: =COUNTIF('Procurement and Deliveries'!G:G,"Delivered (L
 
 ---
 
-## 🎨 Formatting & Branding
+## Formatting & Branding
 - **Currency:** Home → Format Cells → Currency (£)  
 - **Percentages:** 0 decimal points  
 - **Dashboard:** View → Freeze Top Row  
@@ -222,29 +203,34 @@ A23: Delivered Late B23: =COUNTIF('Procurement and Deliveries'!G:G,"Delivered (L
 
 ## ✅ Final Deliverable
 You’ll have a **4-tab integrated Excel workbook** with:  
-- 📈 Auto-updating totals and variances  
-- 🔄 Linked contractor and procurement data  
-- 📊 Real-time dashboard metrics  
-- 🎯 Executive-ready visual summaries  
+- Auto-updating totals and variances  
+- Linked contractor and procurement data  
+- Real-time dashboard metrics  
+- Executive-ready visual summaries  
 
-## 🏛️ Applying the System to Architecture
+## Applying the System to Architecture
 
-Although the Tokkia Matcha House Sales Database was developed for a café-based business, its structure directly supports the way architecture and design firms plan, manage, and deliver their projects. Architectural practices routinely balance multiple cost categories—consultant fees, materials procurement, labor contracts, and client billing—making this system a valuable, data-driven project management framework. By consolidating all of these operations into a single workbook, firms can create a transparent record of budgets, timelines, and supplier performance in real time. 
+Although the **Tokkia Matcha House Operations & Procurement Database** was developed for a hospitality rollout, its relational structure directly supports how architecture and design firms plan, manage, and deliver complex capital projects. Architectural practices routinely balance multiple cost centers—consultant fees, materials procurement, labor contracts, and client billing—making this system a scalable, data-driven project governance framework. Consolidating these cross-functional operations into a single linked workbook establishes an auditable, real-time record of budgets, schedules, and supplier performance.
 
-The database functions like a lightweight digital project management hub, ideal for studios handling hospitality, retail, or interior architecture projects where precision and coordination are critical. Each linked sheet mirrors how architectural workflows evolve: from conceptual design budgets and contractor tenders to material sourcing and delivery tracking. As a result, team leads gain immediate insights into spending patterns, delivery delays, and payment variances—allowing proactive decision-making instead of reactive problem-solving.  
+The workbook functions as a lightweight operational management hub, ideal for studios executing hospitality, retail, or interior architecture projects where precision and cross-team coordination are critical. Each linked sheet mirrors how architectural workflows progress: from conceptual design budgets and contractor tenders to material sourcing and delivery verification. Consequently, project leads gain immediate visibility into expenditure trends, supply-chain bottlenecks, and payment variances—enabling proactive risk mitigation rather than reactive troubleshooting.
 
-For creative and boutique studios, this approach bridges the gap between artistic design and operational management, embedding financial clarity within the design process itself. The system effectively transforms ordinary spreadsheet tools into an architectural intelligence dashboard—aligning design intent, cost control, and project delivery under a single, accessible platform.
+For creative and boutique studios, this architecture bridges the gap between design execution and operational governance, embedding financial traceability directly into the project lifecycle. The system elevates standard spreadsheet tools into a centralized operational dashboard—aligning design intent, cost control, and project delivery within a single, accessible platform.
 
-## 🧭 How to Use This Table for Your Own Projects
+---
 
-To adapt the table for your professional workflow, begin by replacing the sample data in each sheet with your own categories, tasks, and suppliers.  
-- In **Sheet 1 (Cost & Budget)**, define your cost centers—such as design, materials, or fabrication—and enter associated unit costs and quantities.  
-- In **Sheet 2 (Contractor & Labor)**, list your key consultants, contractors, and deliverables, linking their required materials and start/end dates.  
-- In **Sheet 3 (Procurement & Deliveries)**, connect ordered items with supplier data to track delivery performance automatically.  
-- The **Dashboard** will then update live charts and KPIs to visualize your budget efficiency and procurement reliability.
+## Adapting This System for Your Own Projects
 
-Professionals can use this table not just as a budget ledger, but as a dynamic project intelligence tool—translating individual line items into a clear narrative of resource use, workflow efficiency, and delivery accountability across the entire project.
+To configure this relational workbook for your own operational workflow, replace the sample records in each tab with your project-specific categories, deliverables, and vendors:
 
-### 🧩 Conclusion
+- **Sheet 1 (`Cost & Budget Tracking`):** Define your primary cost centers—such as design, materials, or fabrication—and input associated unit costs, quantities, and approved budget baselines.
+- **Sheet 2 (`Contractor & Labor Management`):** Populate your active consultants, contractors, and scope deliverables, linking their required materials and contracted start/end dates.
+- **Sheet 3 (`Procurement & Deliveries`):** Connect ordered materials with vendor records and expected delivery dates to automate supply-chain tracking.
+- **Sheet 4 (`Dashboard`):** Review the auto-updating charts and KPI summaries to monitor budget variance and procurement reliability in real time.
 
-The Tokkia Matcha House Sales Database demonstrates how an adaptable spreadsheet system can empower architecture and design firms to work more strategically. By integrating financial data, contractor performance, and procurement insights, the platform encourages data-informed creativity—enabling teams to balance aesthetics with accountability. Whether applied to urban renovations, residential interiors, or multi-phase commercial builds, this model promotes transparency, efficiency, and professional polish in every project workflow.
+Teams can deploy this framework not merely as a static budget ledger, but as an auditable operational tracking tool—translating granular line items into a clear, verifiable record of resource allocation, workflow efficiency, and vendor accountability across the entire project lifecycle.
+
+---
+
+### Conclusion
+
+The **Tokkia Matcha House Operations & Procurement Database** demonstrates how a modular, well-documented spreadsheet architecture can empower architecture and design firms to operate with greater precision. By integrating financial baselines, contractor deliverables, and procurement metrics, the platform supports evidence-based project management—enabling teams to balance creative execution with strict operational accountability. Whether deployed for urban renovations, residential interiors, or multi-phase commercial builds, this model promotes data integrity, transparency, and repeatability across every stage of delivery.
