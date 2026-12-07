@@ -2,10 +2,10 @@
 **Advanced Projects Expanding FreeCodeCamp’s Microsoft Excel Beginner Course into Business‑Driven Solutions**
 
 ## Overview  
-This repository builds on FreeCodeCamp’s Microsoft Excel for Beginners course by extending foundational exercises into real-world, production-ready projects focused on data management and decision support. These projects highlight the practical application of Excel in professional settings—helping users analyze data, model business outcomes, and deliver clear, data-driven insights. 
+This repository builds on freeCodeCamp’s Microsoft Excel for Beginners course by extending foundational exercises into real-world, production-ready projects focused on data management and decision support. These projects highlight the practical application of Excel in professional settings—helping users analyze data, model business outcomes, and deliver clear, data-driven insights. 
 
 ---
-## Key Skills Learned  
+## Technical Competencies & Documentation Scope  
 
 The FreeCodeCamp *Microsoft Excel for Beginners* course, extended through these projects, strengthened both foundational and applied Excel skills — combining hands-on formula building with real-world data problem-solving and decision support.
 
@@ -47,7 +47,7 @@ The FreeCodeCamp *Microsoft Excel for Beginners* course, extended through these 
 
 These projects demonstrate how Excel can function as an entry point into structured data management — moving from flat spreadsheets to relational-style design. Each model builds transferable skills for working with professional database systems such as **Microsoft Access, SQLite, and cloud-based data platforms**.
 
-### Key Capabilities Developed  
+### Data Governance & Architecture Capabilities  
 - Applied table normalization and data validation to maintain consistent, accurate datasets  
 - Performed query-style operations using lookup functions, pivot tables, and named ranges  
 - Connected and merged multiple data sources to support large-scale analytics and reporting  
@@ -63,10 +63,10 @@ This focus area underscores the ability to bridge Excel analytics with enterpris
 2. **Open each project folder** to explore the Excel file and documentation.  
 3. **Review built-in formulas, PivotTables, and dashboards** to understand how real-world data analysis is structured.  
 4. **Adapt and customize templates** for your own business cases in areas such as payroll tracking, inventory management, or decision modeling.  
-5. **Learn progressively:** each project builds upon the FreeCodeCamp Excel curriculum and expands it into applied, job-ready analytical models.  
+5. **Review modular progression:** each project builds upon the FreeCodeCamp Excel curriculum and expands it into applied, job-ready analytical models.  
 
 ---
-###### Developed as an advanced extension of the FreeCodeCamp Microsoft Excel Beginner Course, focused on professional data analytics, business modeling, and real-world decision support.
+###### Developed as an advanced extension of the FreeCodeCamp Microsoft Excel Beginner Course, focused on technical documentation, standardized data modeling, and auditable decision support.
 
 ###### Disclosure:
 
