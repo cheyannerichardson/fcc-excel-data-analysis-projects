@@ -1,6 +1,6 @@
 # Stanley Park Seawall Community Feedback & Impact Gradebook
 
-A freeCodeCamp beginner-friendly project demonstrating how to build a weighted gradebook in Excel to organize and evaluate community feedback and impact metrics for the Stanley Park Seawall redevelopment project using real-world environmental, social, and design data. The **Stanley Park Seawall** faces complex challenges, from erosion and sea-level rise to balancing recreation and habitat protection. This project delivers a structured Excel system that helps stakeholders evaluate multiple design proposals using a clear and replicable scoring method.
+A structured multi-criteria decision analysis (MCDA) workbook and documentation suite built on the freeCodeCamp curriculum. This system standardizes community feedback and environmental impact metrics for the Stanley Park Seawall redevelopment project, providing stakeholders with an auditable, weighted scoring model for design evaluation.
 
 ---
 
@@ -13,19 +13,19 @@ A freeCodeCamp beginner-friendly project demonstrating how to build a weighted g
 
 ---
 
-## 🗂️ Table of Contents
+## Table of Contents
 
-1. [Project Overview](#-project-overview)  
-2. [Proposal Descriptions](#-proposal-descriptions)  
-3. [Test Data Setup](#-test-data-setup)   
-7. [Understanding the Scores and Ranking](#-understanding-the-scores-and-ranking)  
-8. [Applying the System to Urban Planning](#-applying-the-system-to-urban-planning)  
-9. [How to Use This Table for Your Own Projects](#-how-to-use-this-table-for-your-own-projects)  
-10. [Next Steps for Urban Planners](#-next-steps-for-urban-planners)
+1. [Project Overview](#project-overview)  
+2. [Proposal Descriptions](#proposal-descriptions)  
+3. [Test Data Setup](#test-data-setup)   
+4. [Understanding the Scores and Ranking](#understanding-the-scores-and-ranking)  
+5. [Applying the System to Urban Planning](#applying-the-system-to-urban-planning)  
+6. [How to Use This Table for Your Own Projects](#how-to-use-this-table-for-your-own-projects)  
+7. [Next Steps for Urban Planners](#next-steps-for-urban-planners)
 
 ---
 
-## 🌊 Proposal Descriptions
+## Proposal Descriptions
 
 Each proposal in the Excel gradebook represents a distinct vision for restoring and reimagining the Stanley Park Seawall.
 
@@ -78,7 +78,7 @@ Conserves **historic stonework** while incorporating new materials and grades fo
 
 ---
 
-## ⚙️ System Setup and Instructions
+## System Setup and Instructions
 
 ### Core Functions
 - Input and weight **impact metrics** (total weight = 1.00)  
@@ -86,7 +86,7 @@ Conserves **historic stonework** while incorporating new materials and grades fo
 - Automatically generate **averages, weighted scores, and rankings**  
 - Use built-in **color-coded visuals and top-choice output**
 
-## 🧮 Test Data Setup
+### Test Data Setup
 
 Enter the following data into your Excel sheet (Cells **A1:L8**).  
 Each row contains evaluation scores (1–5) for the 7 seawall proposals across 11 metrics (columns **B–L**).
@@ -103,24 +103,26 @@ Each row contains evaluation scores (1–5) for the 7 seawall proposals across 1
 
 ---
 
-## 🧭 [Step 3: Create Weights Row (Row 20)]()
+### Step 1: Create Weights Row (Row 20)
 
-### 3.1 Label & Enter Weights
+#### 1.1 Label & Enter Weights
+
 | Cell | Entry |
 |-------|--------|
 | **A20** | `Metric Weights (Total = 1.00)` *(Bold, 12pt)* |
 | **B20–L20** | `0.15, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.05, 0.05, 0.05` |
 
-### 3.2 Verify Total Weight
+#### 1.2 Verify Total Weight
+
 | Cell | Formula | Expected Result |
 |-------|----------|----------------|
 | **M20** | `=SUM(B20:L20)` | `1.00` ✅ |
 
 ---
 
-## ⚙️ [Step 4: Build Scoring Formulas]()
+### Step 2: Build Scoring Formulas
 
-### 4.1 Column M – **Average Score**
+#### 2.1 Column M – Average Score
 
 | Cell | Formula |
 |-------|----------|
@@ -128,9 +130,7 @@ Each row contains evaluation scores (1–5) for the 7 seawall proposals across 1
 
 Copy **M2** down to **M8**.
 
----
-
-### 4.2 Column N – **Weighted Score**
+#### 2.2 Column N – Weighted Score
 
 | Cell | Formula |
 |-------|----------|
@@ -138,20 +138,18 @@ Copy **M2** down to **M8**.
 
 Copy **N2** down to **N8**.
 
----
-
-### 4.3 Column O – **Sequential Rank (No Ties)**
+#### 2.3 Column O – Weighted Score Rank
 
 | Cell | Formula |
 |-------|----------|
 | `O2` | `=IFERROR(RANK(N2,$N$2:$N$8,0),"Check Data")` |
 
 Copy **O2** down to **O8**.  
-This ensures **unique ranking** even if two weighted scores are identical.
+Assigns ordinal rankings in descending order based on total weighted scores, wrapped in `IFERROR()` to flag incomplete entries.
 
 ---
 
-## [Step 5:📎 File Formatting Summary
+### Step 3: File Formatting Summary
 
 | Column | Content | Format |
 |---------|----------|--------|
@@ -161,14 +159,15 @@ This ensures **unique ranking** even if two weighted scores are identical.
 | N | Weighted Score | Number (2 decimals) |
 | O | Rank | Integer |
 
-- **Columns M & N:** 2 decimal places (Home → Increase Decimal → 2).  
+- **Columns M & N:** 2 decimal places (`Home → Increase Decimal → 2`).  
 - **Column O:** Whole number format.
 
 ---
 
-## 🏆 [Step 6: Create Decision Summary (Row 12)]()
+### Step 4: Create Decision Summary (Row 12)
 
-### 6.1 Top Choices Display
+#### 4.1 Top Choices Display
+
 | Cell | Formula / Label |
 |-------|-----------------|
 | **A12** | `TOP RECOMMENDATIONS` *(Bold, 14pt)* |
@@ -181,125 +180,110 @@ This ensures **unique ranking** even if two weighted scores are identical.
 
 This section dynamically displays the highest-ranked projects and their corresponding weighted scores.
 
-## Project Rankings
-![Clustered Column Chart](chart-screenshot.png)
-*Side-by-side comparison of 8 projects across 12 ranking criteria*
+---
 
-## Project Proposal Rankings
+### Step 5: Create Project Rankings Chart
 
 Create a **Clustered Bar Chart** to compare project proposals:
 
-### Step-by-Step (Excel)
+1. **Data Setup:**  
+   - `A2:A8` = Project proposal names  
+   - `O2:O8` = Rank numbers (`1` = best)
 
-1. **Data Setup:**
+2. **Insert Chart:**  
+   - Select `A1:O8` → **Insert → Charts → Clustered Bar** (2-D Bar section)
 
-A2:A8 = Project proposal names
-O2:O8 = Rank numbers (1 = best)
+3. **Fix Data Series:**  
+   - Right-click chart → **Select Data**:  
+     - **Series Name:** `Rank`  
+     - **Series Values:** `='Stanley Park Seawall'!$O$2:$O$8`  
+     - **Horizontal Axis:** `='Stanley Park Seawall'!$A$2:$A$8`
 
-text
+4. **Format:**  
+   - Reverse vertical axis (`Rank 1` at top)  
+   - Tilt project names `-45°` for readability
 
-2. **Insert Chart:**
+#### Result
+Horizontal bars showing rank lengths, with project names on the left axis.
 
-Select A1:O8 → Insert → Charts → Clustered Bar (2-D Bar section)
-
-text
-
-3. **Fix Data Series:**
-
-Right-click chart → Select Data:
-• Series Name: Rank
-• Series Values: ='Stanley Park Seawall'!$O$2:$O$8
-• Horizontal Axis: ='Stanley Park Seawall'!$A$2:$A$8
-
-text
-
-4. **Format:**
-
-• Reverse vertical axis (Rank 1 at top)
-• Tilt project names -45° for readability
-
-text
-
-### Result
-Horizontal bars showing rank lengths, project names on left axis. Perfect for proposal evaluation dashboard.
-
-![Project Rankings Bar Chart](chart-screenshot.png)
-*Top-ranked proposals have longest bars*
- 
-Step 8: Final Validation Checklist
-✅ All these must be true:
-[ ] M20 shows: 1.00 (weights total)
-[ ] Column M: 3.8-4.3 range (averages)
-[ ] Column N: 3.8-4.3 range (weighted)
-[ ] Column O: 1,2,3,4,5,6,7 (sequential ranks)
+![Project Rankings Bar Chart](chart-screenshot.png)  
+*Top-ranked proposals have the shortest bars (Rank 1 at top).*
 
 ---
 
-## ## Understanding the Scores and Rankings
+### Step 6: Final Validation Checklist
 
-The spreadsheet uses three core comparative values to evaluate each seawall proposal.
+Verify that all expected outputs match the specifications below:
+- [ ] **M20:** Displays `1.00` (weights total)
+- [ ] **Column M:** Values fall within the `3.80–4.30` range (unweighted averages)
+- [ ] **Column N:** Values fall within the `3.80–4.30` range (weighted scores)
+- [ ] **Column O:** Displays ordinal ranks `1` through `7`
 
-- ### **Average Score**
-- Represents the **general performance** across all metrics.
-- Treats all impact areas equally. Overall performance across all metrics (unweighted).  
-- **Weighted Score:** Reflects a proposal’s performance aligned with strategic priorities.
-Multiplies each metric’s score by its assigned weight (importance) before totaling.
-Gives higher influence to the criteria that matter most, such as resilience or community benefit.
-  
-- **Rank:** Final order used in the summary chart and top-choice display.
+---
 
-After entering scores and formulas, Excel will:
-- Calculate **Average & Weighted Scores** for each proposal.  
-- Automatically rank all seven proposals based on total weighted score.  
+## Understanding the Scores and Rankings
+
+The spreadsheet uses three core comparative values to evaluate each seawall proposal:
+
+- **Average Score:**
+  - Represents the **general performance** across all 11 metrics.
+  - Treats all impact areas equally to provide an unweighted baseline score.
+- **Weighted Score:**
+  - Reflects a proposal’s performance aligned with **strategic priorities**.
+  - Multiplies each metric’s score by its assigned weight (importance) before totaling.
+  - Gives higher influence to the criteria that matter most, such as climate resilience or community benefit.
+- **Rank:**
+  - Establishes the final ordinal order (`1–7`) used in the summary chart and top-choice decision display.
+
+After entering scores and formulas, Excel automatically:
+- Calculates **Average and Weighted Scores** for each proposal.
+- Ranks all seven proposals in descending order based on their total weighted score. 
 
 ---
 
 ***
 
-## 🧱 Application and Use Cases
+## Application and Use Cases
 
 ### Applying the System to Urban Planning  
 
-The **Stanley Park Seawall Restoration Gradebook** is a practical example of how **urban planners** can use structured evaluation tools to align technical decisions with community values.  
-For the seawall project, stakeholders such as residents, environmental groups, accessibility advocates, and city engineers each bring unique priorities—ranging from **habitat restoration and mobility safety** to **heritage conservation and climate resilience**.  
+The **Stanley Park Seawall Restoration Gradebook** demonstrates how **urban planners** can deploy structured evaluation frameworks to align technical specifications with stakeholder priorities. For the seawall redevelopment, cross-functional stakeholders—including residents, environmental groups, accessibility advocates, and municipal engineers—each bring distinct requirements ranging from **habitat restoration and mobility safety** to **heritage conservation and climate resilience**.  
 
-This gradebook converts those priorities into measurable data using **weighted impact metrics**, which are developed from **community feedback surveys** and **stakeholder consultations**.  
-Urban planners can assign greater weights to the criteria most valued by respondents (for instance, climate resilience or public access). When scoring each design proposal—like the *Living Shoreline Reconnection* or *Adaptive Elevation Pathway*—the system automatically generates **average, weighted, and ranked results** that reveal which designs most effectively align with the collective goals identified through consultation.  
+This gradebook translates qualitative priorities from **community feedback surveys** and **stakeholder consultations** into quantifiable **weighted impact metrics**. Planners assign higher weights to critical criteria (such as climate resilience or public access), and when scoring individual design proposals—like the *Living Shoreline Reconnection* or *Adaptive Elevation Pathway*—the system automatically generates **average, weighted, and ranked outputs** that identify which designs best satisfy collective project requirements.  
 
-In practice, this process strengthens transparency and trust in public decision-making. The ranked tables make it straightforward to communicate why certain proposals rise to the top, helping planners present clear evidence of how public input shaped final priorities.  
-For the **Stanley Park Seawall**, this method ensures that restoration strategies are not only technically robust but also **socially inclusive and environmentally responsive**—a model that other cities can replicate for **coastal adaptation**, **urban trail systems**, or **climate‑resilient infrastructure planning**.
+In practice, this standardized methodology strengthens transparency, traceability, and stakeholder trust in public decision-making. Ranked summary tables provide clear, auditable evidence of how stakeholder input shaped final selections, making it straightforward to justify design trade-offs. For the **Stanley Park Seawall**, this approach ensures restoration strategies are technically rigorous, **socially inclusive, and environmentally responsive**—establishing a replicable model for **coastal adaptation**, **urban trail systems**, and **climate‑resilient infrastructure planning**.
 
 ---
 
-### How to Use This Table for Your Own Projects  
+### Adapting This Framework for Other Projects
 
-This gradebook can be adapted to almost any **urban planning or infrastructure** project that combines technical criteria with public engagement.  
-Begin by identifying the **key evaluation metrics** that matter for your site—such as sustainability, cost, aesthetic value, accessibility, cultural impact, or climate resilience.  
-Collect **community or stakeholder feedback** through surveys, interviews, or workshops to set **weights** that reflect their priorities.  
+This weighted evaluation workbook is designed for adaptation across **urban planning, infrastructure, or multi-criteria procurement** initiatives that require balancing technical specifications with stakeholder input.
 
-Next, input evaluation scores for each design option or contractor across the selected metrics. The workbook will automatically calculate **average**, **weighted**, and **ranked scores**, offering a transparent overview of trade‑offs and strengths.  
-Visual dashboards—such as bar or radar charts—can then illustrate which proposals best meet collective objectives.  
+1. **Define Evaluation Criteria:** Establish the **key assessment metrics** relevant to your project scope—such as sustainability, cost, aesthetic value, accessibility, cultural impact, or climate resilience.
+2. **Calibrate Stakeholder Weights:** Gather **community or stakeholder feedback** through surveys, interviews, or workshops to assign proportional **weights** that accurately reflect collective priorities.
+3. **Score & Evaluate Alternatives:** Input standardized evaluation scores for each design proposal or contractor across the defined metrics. The workbook automatically computes **average**, **weighted**, and **ranked scores**, providing an auditable comparison of trade-offs and strengths.
+4. **Visualize Decision Outcomes:** Configure visual dashboards—such as bar or radar charts—to illustrate which proposals best satisfy multi-stakeholder objectives.
 
-Whether applied to **coastal engineering**, **parks and open‑space redesign**, or **urban renewal**, this approach enables planners to merge **data‑driven analysis** with **community voice**, ensuring that final decisions are both accountable and visionary—just as demonstrated by the **Stanley Park Seawall Restoration project**.
-
-### Next Steps for Urban Planners  
-
-For **urban planners**, this gradebook is the foundation of an evidence‑based planning process that connects community input, design evaluation, and data management.  
-After using Excel to score and rank proposals, planners can integrate the results into larger **planning workflows** to guide design refinement, funding decisions, and policy reporting.  
-
-**1. Data Management and Analysis**  
-Export the gradebook results to tools like **Microsoft Access** or **SQL databases** to store and compare multiple evaluation cycles or project alternatives. This allows planners to track how designs evolve and which criteria consistently drive community preference or policy alignment.  
-
-**2. Spatial Visualization and Mapping**  
-Link proposal data with spatial layers using **GIS software** such as **ArcGIS**, **QGIS**, or **MapInfo**. This step visualizes where each proposal delivers benefits—like improved flood protection, shoreline access, or ecological restoration—helping planners communicate spatial trade‑offs across the site or region.  
-
-**3. Advanced Metrics and Modeling**  
-For large‑scale infrastructure or multi‑year planning initiatives, integrate data from environmental models, traffic simulations, or climate‑risk tools into the database. By doing so, the planner creates a **dynamic feedback system** that connects performance metrics from the gradebook directly to spatial and temporal analysis.  
-
-**4. Implementation Tracking and Reporting**  
-The weighted‑ranking structure of this gradebook also supports **progress monitoring** once implementation begins. As updates are made, planners can refresh scores or weights to reflect new information and visualize project performance over time through dashboards or GIS‑linked web maps.  
+Whether deployed for **coastal engineering**, **open-space redesign**, or **urban renewal**, this structured methodology merges **quantitative evaluation** with **stakeholder governance**, ensuring final selections remain transparent, defensible, and well-documented—as demonstrated in the **Stanley Park Seawall Restoration project**.
 
 ---
 
-In the context of the **Stanley Park Seawall Restoration**, these next steps turn the gradebook from a decision‑making table into a **comprehensive planning platform**.  
-By linking Excel’s scoring transparency with the analytical power of **GIS, databases, and visualization software**, urban planners can not only compare design options but also map, monitor, and communicate outcomes—ensuring that each recommendation remains both technically sound and publicly accountable.
+### System Scalability & Roadmap for Urban Planners
+
+For **urban planners**, this workbook establishes the baseline of an evidence-based governance process that links stakeholder input, design evaluation, and enterprise data management. Once proposals are scored and ranked in Excel, teams can integrate these outputs into broader **technical workflows** to support design iteration, capital allocation, and regulatory reporting.
+
+**1. Relational Data Management & Longitudinal Tracking**  
+Export standardized gradebook outputs into relational platforms such as **Microsoft Access** or **SQL databases** to archive and compare multiple evaluation cycles or project iterations. Centralizing this data enables teams to audit how design alternatives evolve over time and identify which criteria consistently drive stakeholder consensus or policy compliance.
+
+**2. Spatial Visualization & GIS Integration**  
+Link proposal evaluation tables with geospatial layers using **GIS software** such as **ArcGIS**, **QGIS**, or **MapInfo**. Mapping evaluation metrics against physical geography illustrates where specific proposals deliver targeted benefits—such as flood mitigation, shoreline access, or habitat restoration—allowing teams to document and communicate spatial trade-offs clearly.
+
+**3. Multi-Model Environmental Integration**  
+For complex infrastructure or multi-year capital programs, integrate external datasets from environmental models, traffic simulations, or climate-risk assessments into the central repository. Connecting these external variables creates a **dynamic feedback architecture** that links weighted evaluation scores directly to spatial and temporal analytics.
+
+**4. Implementation Monitoring & Lifecycle Reporting**  
+The weighted-ranking schema also supports ongoing **performance auditing** throughout project execution. As field conditions or policy requirements shift, planners can update metric scores and weights to reflect current data and publish progress updates via executive dashboards or GIS-linked web maps.
+
+---
+
+In the context of the **Stanley Park Seawall Restoration**, these integration steps elevate the gradebook from a standalone evaluation table into a **comprehensive, auditable planning platform**. By connecting Excel’s transparent scoring architecture with **GIS platforms, relational databases, and visualization tools**, urban planners can systematically evaluate design alternatives, map spatial trade-offs, and monitor longitudinal outcomes—ensuring every recommendation remains both technically rigorous and publicly accountable.
