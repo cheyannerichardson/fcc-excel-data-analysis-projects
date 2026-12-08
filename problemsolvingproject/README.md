@@ -1,33 +1,34 @@
-# 🌊 Stanley Park Seawall Climate Risk Analyzer
+# Stanley Park Seawall Climate Risk Analyzer
+
 ## Introduction
 
-This beginner-friendly Excel project demonstrates how to build a **dynamic climate risk inventory system** tailored for urban planning analysis on the **Stanley Park Seawall** in Vancouver, Canada.
+This Excel architecture and technical documentation suite demonstrates how to build a **dynamic climate risk assessment and scenario-modeling system** tailored for urban infrastructure planning along the **Stanley Park Seawall** in Vancouver, Canada.
 
-**Climate factors threatening the Seawall:**
-- **Sea-level rise**: 0.5m by 2050, 1m by 2100 (BC guidelines)
-- **Storm surges**: Increasing frequency + intensity (50mm rain + 5.4m tides)
-- **Erosion**: Wave reflection damages aging concrete infrastructure  
-- **Seismic activity**: Earthquake risks to structural integrity
-- **Tourist pressures**: Heavy foot/bike traffic stresses repairs
+**Climate & Operational Risk Factors Evaluated:**
+- **Sea-level rise:** Projected 0.5m increase by 2050 and 1.0m by 2100 (BC provincial guidelines)
+- **Storm surges:** Increasing frequency and intensity (50mm rainfall events combined with 5.4m tides)
+- **Coastal erosion:** Wave reflection accelerating structural degradation along aging concrete seawall segments
+- **Seismic activity:** Earthquake hazards threatening baseline structural integrity
+- **Visitor & traffic volume:** Heavy pedestrian and cyclist throughput placing continuous stress on infrastructure repairs
 
-**Excel Problem Inventory Application:**
-A decision matrix with scenario dropdowns (Low/Medium/High/Critical), heatmaps, PivotTables, and dual-axis charts enables planners to:
-- Assign risk scenarios per threat
-- Calculate weighted costs ($75K-$750K per mitigation)
-- Visualize priorities (Red=Critical via conditional formatting)
-- Test "what-if" budgets via slicers
-- Present funding justification to stakeholders
+**System Capabilities & Decision Support:**
+A structured risk matrix integrating scenario dropdowns (`Low`, `Medium`, `High`, `Critical`), custom conditional formatting heatmaps, slicer-driven PivotTables, and dual-axis combo charts enables planners to:
+- Assign standardized severity scenarios per environmental or operational threat
+- Calculate dynamic, scenario-weighted mitigation costs (`$75K–$750K` per threat)
+- Visually isolate high-priority vulnerabilities (`Red = Critical`) via calibrated RGB color scales
+- Execute real-time "what-if" budget modeling using interactive PivotTable slicers
+- Present auditable, visual funding justifications to municipal and federal stakeholders
 
-## 🎯 Project Objectives
+## Project Objectives
 
-- **Build risk inventory table** with Vancouver-specific climate threats (sea-level rise, storms, erosion, earthquakes, tourist overload)
-- **Create live scenario dropdowns** (Low/Medium/High/Critical) with VLOOKUP/IF formulas for dynamic cost/weight calculation
-- **Apply heatmap conditional formatting** (Green-White-Red) for instant risk prioritization
-- **Calculate weighted risk/cost totals** using SUMPRODUCT for budget planning
-- **Develop PivotTable dashboard** with Scenario slicer for what-if analysis
-- **Design dual-axis combo chart** (Risk columns + Cost line) for stakeholder presentations
-- **Test complete workflow**: Change dropdown → Watch entire dashboard update live
-- **Generate print-ready urban planning report** for seawall resilience funding
+- **Build a structured risk inventory table** capturing Vancouver-specific climate and operational threats (sea-level rise, storm surges, erosion, earthquakes, and tourist overload).
+- **Configure dynamic scenario dropdowns** (`Low` / `Medium` / `High` / `Critical`) paired with nested `IF` formulas for automated cost and weight recalculation.
+- **Implement calibrated heatmap conditional formatting** (`Green–Yellow–Red` RGB scales) for immediate visual risk prioritization.
+- **Compute weighted risk and capital cost totals** using `SUMPRODUCT` to support multi-scenario budget planning.
+- **Deploy an interactive PivotTable dashboard** with a `Scenario` slicer for real-time sensitivity ("what-if") analysis.
+- **Design a dual-axis combo chart** (Raw Risk columns + Mitigation Cost trendline) for executive and stakeholder reporting.
+- **Validate end-to-end system reactivity:** Confirm that modifying any scenario dropdown dynamically updates downstream formulas, heatmaps, and dashboard visuals.
+- **Produce a print-ready infrastructure assessment report** to substantiate seawall resilience funding proposals.
 
 ## Table of Contents
 1. [Introduction](#introduction)  
@@ -158,56 +159,44 @@ Urban planners apply the table through scenario-driven analysis:
 
 Applied to the Stanley Park Seawall, this Climate Risk Analyzer becomes a critical decision-making tool for Vancouver's 9km iconic coastal pathway, which faces escalating threats that demand urgent redevelopment providing urban planners with data-driven adaptation roadmap that secures stakeholder buy-in and federal climate funding for Vancouver's iconic 9km coastal trail.
 
-## How to Use this Table for Your Own Project
+## Adapting This System for Your Own Project
 
-Anyone can adapt this Climate Risk Analyzer for their coastal trail or urban infrastructure project - just replace Stanley Park data with your location's specific risks.
-    
-1. Update Risk Factors (Column A) and replace with your project's threats:
+This Climate Risk Analyzer is designed as a modular template for coastal corridors or urban infrastructure projects—simply replace the Stanley Park baseline records with your site's specific hazard data:
 
-        River flooding, wildfire smoke, heat islands, bridge scour, permafrost melt, ect.
+1. **Update Risk Factors (Column A):** Replace the sample threats with hazards specific to your infrastructure scope:
+   - *Examples:* River flooding, wildfire smoke, urban heat islands, bridge scour, permafrost melt, etc.
 
-2. Input Local Data (Columns C-D) 
+2. **Input Localized Assessment Data (Columns C–D):**  
+   Enter standardized **Probability (`1–5`)** and **Impact (`1–5`)** ratings grounded in verifiable records:
+   - **Engineering reports** (e.g., aging seawalls = high structural impact)
+   - **Historical incident logs** (e.g., recurring storm closures = high probability)
+   - **Regional climate models** (e.g., municipal 2050 sea-level or precipitation projections)
+   - **Contractor cost estimates (`$K`)** for localized mitigation interventions
 
-**Enter Probability (1-5) and Impact (1-5) based on:** 
+3. **Assign Severity Scenarios (Column E Dropdowns):**  
+   - Retain the standardized `Low / Medium / High / Critical` validation scale—or calibrate thresholds to align with your organization's risk governance policy.
 
-        ✅ Engineering reports (sea walls = high impact)
+4. **Review Automated Dashboard Outputs:**  
+   - **Heatmap visualization** immediately isolates critical priorities (`Red = Immediate Action`).
+   - **PivotTable slicer** dynamically filters capital exposure (e.g., *"High-risk total = $X"*).
+   - **Dual-axis combo chart** provides executive-ready visual evidence for council or board reviews.
+   - **Weighted totals (`B12` / `B13`)** establish a defensible, formula-backed budget baseline.
 
-        ✅ Historical incidents (storm closures = high probability)
+5. **Export Stakeholder Reporting Package:**  
+   - Navigate to **File → Print → Fit Sheet on One Page → Export to PDF**.
+   - Include the **Risk Heatmap**, **Dual-Axis Chart**, and **Mitigation Policy Table** in your deliverable package.
 
-        ✅ Climate models (your city's 2050 projections)
+**Applicable Infrastructure Domains:** Coastal trails, boardwalks, urban bridges, riverfronts, and climate-vulnerable public assets.
 
-        ✅ Cost estimates ($K) from contractors
-
-3. Assign Scenarios (Column E Dropdowns)
-
-        Keep Low/Medium/High/Critical - or customize based on project needs
-       
-
-4. Live Results Generate Automatically
-
-        ✅ Heatmap flags priorities (Red = Do Now)
-        ✅ PivotTable slicer shows "High risk total = $X"
-        ✅ Dual-axis chart ready for your City Council presentation
-        ✅ B12/B13 totals = Your defensible budget ask
-
-5. Export for Stakeholders
-
-        File → Print → "Fit to Page" → PDF
-        Include: Heatmap + Chart + Policy Table
-
-
-#### Works for: Coastal trails, boardwalks, urban bridges, riverfronts - any climate-vulnerable public asset.
+---
 
 ## Conclusion
 
-The Stanley Park Seawall Climate Risk Analyzer transforms freeCodeCamp Excel skills into a professional urban planning tool that quantifies Vancouver's unique coastal threats into actionable policy recommendations.
+The **Stanley Park Seawall Climate Risk Analyzer** demonstrates how foundational spreadsheet mechanics—expanded through structured data governance, conditional visual alerting, and scenario modeling—can function as a reliable urban planning decision tool. By standardizing Vancouver's coastal hazard metrics into an auditable risk framework, the system translates raw environmental projections into actionable capital recommendations.
 
-Planners gain:
+**Key Operational Outcomes:**
+- **Real-Time Risk Prioritization:** Calibrated RGB heatmaps isolate immediate infrastructure vulnerabilities (e.g., high-exposure Second Beach segments).
+- **Defensible Capital Allocation:** Scenario-weighted cost modeling (`$2.45M` targeted mitigation vs. `$50M` projected disaster recovery costs) substantiates preventive investment.
+- **Grant & Stakeholder Justification:** Interactive slicer filtering paired with dual-axis risk-versus-cost visualizations provides clear, traceable evidence for municipal and federal resilience funding.
 
-    ✅ Live risk prioritization via heatmaps (Red = Second Beach NOW)
-
-    ✅ Defensible budgets ($2.45M prevents $50M disaster costs)
-
-    ✅ Federal grant justification with dual-axis charts + slicer analysis
-
-Stanley Park Seawall Climate Risk Analyzer powers redevelopment - turning sea-level rise projections, storm surge data, and erosion rates into a roadmap that safeguards Vancouver's iconic 9km coastal trail from climate liability to global resilience model.
+By connecting sea-level rise projections, storm surge intensity, and erosion rates within a single documented workbook, the **Stanley Park Seawall Climate Risk Analyzer** establishes a repeatable governance roadmap to protect Vancouver’s 9km coastal corridor.
