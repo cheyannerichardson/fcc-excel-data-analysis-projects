@@ -1,21 +1,21 @@
-# Stanley Seawall Traffic Inventory
+# Stanley Park Seawall Multi-Modal Traffic Inventory
 
 ### Introduction
 
-This beginner-friendly Excel project demonstrates how to build a dynamic car inventory system tailored for an urban planning traffic survey along the Stanley Park Seawall. The tool organizes vehicle data to support analysis of traffic patterns, congestion, and modal conflicts within this popular recreational corridor. The Stanley Park Seawall experiences frequent friction between pedestrians, cyclists, and vehicles accessing adjacent facilities, especially during peak hours and seasonal events. By applying clear scoring and tracking methods, this Excel framework helps planners evaluate patterns of use, identify safety hotspots, and guide design decisions that promote a more balanced, data-informed transportation environment.
+This Excel architecture and technical documentation suite demonstrates how to build a dynamic multi-modal traffic inventory system tailored for urban planning mobility surveys along the Stanley Park Seawall. The workbook standardizes observational vehicle, cyclist, and pedestrian records to support rigorous analysis of congestion patterns, throughput bottlenecks, and modal conflicts within this high-traffic corridor. Because the Stanley Park Seawall experiences frequent operational friction between pedestrians, cyclists, and service vehicles—particularly during peak periods and seasonal events—this system applies structured data validation, PivotTable aggregation, and conditional alerting to help planners isolate safety hotspots and guide evidence-based infrastructure design.
 
 ## Project Overview
 
-The **Stanley Seawall Traffic Inventory Project** is designed to create a structured and user-friendly Excel tool that captures, categorizes, and analyzes traffic data along the Stanley Park Seawall. The system supports urban planners and community stakeholders by compiling vehicle and mobility information to understand congestion trends, parking utilization, and safety concerns.
+The **Stanley Park Seawall Multi-Modal Traffic Inventory** is a structured spreadsheet database engineered to capture, categorize, and analyze corridor mobility metrics. Designed for urban planners and cross-functional stakeholders, the workbook centralizes multi-modal volume counts, directional flows, and conflict incidents into an auditable reporting framework.
 
 ## Project Objectives
 
-- Design an Excel-based traffic inventory to record and analyze non-vehicular mobility data.  
-- Track pedestrian counts, cycling rates, micromobility usage, and adaptive mobility movements along the seawall.  
-- Identify high-conflict zones between users, such as shared paths or intersections with limited visibility.  
-- Support inclusive planning that improves mobility equity and user experience around the Stanley Park Seawall.
-- Support evidence-based decision-making in the Stanley Park Seawall redevelopment and traffic management planning process.  
-- Create a reusable template for future traffic studies and urban mobility assessments.
+- Design a normalized Excel table (`TrafficData`) to record and analyze multi-modal traffic and mobility data.  
+- Track pedestrian counts, cycling rates, vehicular access, and micromobility movements across standardized survey intervals.  
+- Isolate high-conflict zones between user groups, such as shared pathways and low-visibility intersections.  
+- Support inclusive infrastructure planning that improves mobility equity, safety, and corridor throughput.  
+- Establish an evidence-based reporting baseline for seawall redevelopment and traffic management decisions.  
+- Deliver a reusable, documented data-collection template for longitudinal mobility assessments.
 
 ## Table of Contents
 
@@ -127,24 +127,28 @@ Hotspots (4 locations, 15-min intervals):
 
 **Tip:**  
 For presentation, right-click the chart → **Copy as Picture** → paste into a PowerPoint or PDF summary for visual reporting.
+## Applying the System to Urban Planning
 
-# Applying the System to Urban Planning
-The Stanley Park Seawall serves as one of Vancouver’s most iconic recreational corridors, accommodating pedestrians, cyclists, adaptive mobility users, and micromobility devices in a fragile coastal environment. Its scenic design attracts both residents and tourists, but this popularity creates frequent congestion, directional conflicts, and accessibility concerns. Urban planners evaluating redevelopment options must therefore understand how, when, and where people move through the seawall network.
+The Stanley Park Seawall serves as one of Vancouver’s most iconic recreational corridors, accommodating pedestrians, cyclists, adaptive mobility users, and micromobility devices within a fragile coastal environment. Its scenic design attracts both local residents and tourists, generating frequent congestion, directional conflicts, and accessibility bottlenecks. Urban planners evaluating redevelopment alternatives must therefore establish a clear empirical baseline of how, when, and where users move through the seawall network.
 
-By applying the Excel-based traffic inventory system, planners can structure observational survey data similarly to a car inventory—organizing movements by type, time, location, and behavior. This standardization brings analytical clarity to complex mobility interactions. The dataset enables comparison across survey sites, highlighting which zones experience the highest ratios of conflicts or speed disparities. Over multiple survey periods, trends can reveal whether congestion is linked to infrastructure limitations, seasonal variation, or external influences such as event traffic or construction detours.
+By deploying this Excel-based traffic inventory architecture, planners can structure observational field data using standardized relational attributes—categorizing movements by user type, timestamp, location, and operational status. This standardization brings analytical rigor to complex multi-modal interactions. The structured dataset enables direct cross-site comparison, isolating which zones experience the highest conflict ratios or speed disparities. Across longitudinal survey cycles, trend analysis reveals whether congestion stems from physical infrastructure constraints, seasonal volume shifts, or external disruptions such as special events and construction detours.
 
-These insights support data-informed design decisions—such as where to widen pathways, add signage, or reconfigure lane separation. In long-term mobility planning, the inventory offers a repeatable foundation for performance monitoring, showing how interventions (e.g., new bollards, rerouted paths, or wayfinding improvements) affect user flow and safety outcomes.
+These empirical findings directly inform targeted engineering interventions—such as widening pathways, installing regulatory signage, or reconfiguring lane separation. Within long-term mobility governance, the inventory provides a repeatable baseline for post-implementation auditing, measuring how physical modifications (e.g., new bollards, rerouted paths, or wayfinding upgrades) impact throughput and safety outcomes.
 
-Beyond Stanley Park, this structured Excel framework helps urban planners develop consistent methodologies for active transportation studies in other urban trails, plazas, and waterfront corridors. It institutionalizes evidence-based planning practices that align with broader goals of accessibility, sustainability, and equitable infrastructure investment—ensuring that each redesign not only enhances movement efficiency but also strengthens community experience and environmental stewardship.
+Beyond Stanley Park, this documented Excel framework establishes a standardized methodology for active transportation studies across urban trails, public plazas, and waterfront corridors. It institutionalizes evidence-based planning practices aligned with accessibility, sustainability, and equitable infrastructure investment—ensuring every redesign optimizes operational safety, user experience, and environmental stewardship.
 
-# How to Use This Table for Your Own Projects
+---
 
-This traffic inventory table is built to be **flexible and customizable** for a wide range of urban mobility studies. Once the basic Excel structure is established—with headers for **Location**, **User Type**, **Direction**, **Count**, and **Status**—planners, students, or community groups can easily adapt the template to fit different contexts such as **neighborhood greenways**, **waterfront trails**, or **transit hub corridors**.
+## Adapting This System for Your Own Projects
 
-To use it, replace the sample site names with your actual **survey locations** and update the **dropdown lists** to reflect the modes of travel you’re tracking. Data collected during field surveys can be entered directly into the sheet, where **built-in formulas** automatically calculate totals and conflict percentages. 
+This traffic inventory architecture is engineered to be **modular and configurable** across diverse urban mobility assessments. Once the core table schema (`TrafficData`) is initialized—with standardized fields for **Location**, **Type**, **Direction**, **Count**, and **Status**—planners, researchers, or municipal teams can readily adapt the template for **neighborhood greenways**, **waterfront trails**, or **transit hub corridors**:
 
-The preconfigured **PivotTables and charts** instantly summarize flow rates, directional balance, and conflict intensity. By adjusting filters, users can visualize patterns by **time**, **location**, or **mobility type**, making this a practical and accessible tool for anyone conducting traffic or trail-use assessments—no specialized software required.
+1. **Configure Site & Modal Parameters:** Replace the sample site names in the validation lookup lists with your target **survey locations** and update the **dropdown menus** to match the specific travel modes under observation.
+2. **Ingest Field Survey Data:** Enter observational records directly into the structured table, where **built-in formulas** automatically compute total corridor volumes and conflict percentages.
+3. **Filter & Analyze Dynamic Outputs:** Review the preconfigured **PivotTables and PivotCharts** to summarize flow rates, directional splits, and conflict intensity. Adjusting interactive slicers and filters isolates patterns by **time interval**, **location**, or **mobility mode**—delivering enterprise-grade analytical visibility without specialized traffic-modeling software.
 
-# Conclusion
+---
 
-The Stanley Seawall Traffic Inventory project demonstrates how a simple, structured Excel tool can serve as a powerful framework for collecting, analyzing, and visualizing active transportation data. By blending data management, urban design principles, and practical field methodology, this system empowers planners and community members to transform raw observations into actionable insights. Whether used to guide park redesigns, evaluate mobility equity, or support safety improvements, the approach promotes transparent, data-driven decision-making in urban trail and infrastructure planning. With minimal setup and freely available tools, anyone can replicate and refine this process to better understand—and improve—the flow of people and mobility across shared public spaces.
+### Conclusion
+
+The **Stanley Park Seawall Multi-Modal Traffic Inventory** demonstrates how a structured, well-documented spreadsheet system can function as a reliable framework for collecting, validating, and visualizing active transportation data. By integrating relational data governance, urban design principles, and standardized field methodology, this platform enables planning teams and stakeholders to convert raw observational counts into auditable operational insights. Whether deployed to guide corridor redesigns, evaluate mobility equity, or substantiate safety interventions, this approach establishes transparent, repeatable decision support across shared public infrastructure.
